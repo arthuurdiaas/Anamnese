@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Anamnese Odonto</title>
+  <meta name="theme-color" content="#0a6cff">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js');
+      });
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Anamnese Odonto</h1>
+    <nav>
+      <button id="tab-form" class="active">Formulário</button>
+      <button id="tab-registros">Registros</button>
+      <button id="tab-exportar">Exportar</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-form">
+      <form id="form">
+        <fieldset>
+          <legend>Identificação</legend>
+          <label>ID do Paciente</label>
+          <input name="paciente_id" id="paciente_id" required>
+          <label>Data/hora da coleta</label>
+          <input name="data_coleta" id="data_coleta" required>
+        </fieldset>
+
+        <fieldset>
+          <legend>Dados principais</legend>
+          <label>Queixa principal</label>
+          <textarea name="queixa_principal" id="queixa_principal" rows="3" required></textarea>
+          <label>História da doença atual</label>
+          <textarea name="hda" id="hda" rows="3"></textarea>
+          <div class="row2">
+            <div>
+              <label>ASA</label>
+              <select name="asa" id="asa">
+                <option value="">Selecione</option>
+                <option>I</option><option>II</option><option>III</option><option>IV</option>
+              </select>
+            </div>
+            <div>
+              <label>Dor (EVA 0–10)</label>
+              <input type="number" name="dor" id="dor" min="0" max="10" inputmode="numeric">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>PSR (triagem)</legend>
+          <div class="grid-psr">
+            <div><label>S1 (0–4)</label><input type="number" name="psr_S1" id="psr_S1" min="0" max="4" inputmode="numeric"></div>
+            <div><label>S2 (0–4)</label><input type="number" name="psr_S2" id="psr_S2" min="0" max="4" inputmode="numeric"></div>
+            <div><label>S3 (0–4)</label><input type="number" name="psr_S3" id="psr_S3" min="0" max="4" inputmode="numeric"></div>
+            <div><label>S4 (0–4)</label><input type="number" name="psr_S4" id="psr_S4" min="0" max="4" inputmode="numeric"></div>
+            <div><label>S5 (0–4)</label><input type="number" name="psr_S5" id="psr_S5" min="0" max="4" inputmode="numeric"></div>
+            <div><label>S6 (0–4)</label><input type="number" name="psr_S6" id="psr_S6" min="0" max="4" inputmode="numeric"></div>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="primary">Salvar</button>
+        <button type="button" id="btn-novo" class="secondary">Novo</button>
+        <div id="msg" class="msg" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section id="view-registros" hidden>
+      <div class="toolbar">
+        <input id="busca" placeholder="Buscar por ID, queixa...">
+        <button id="btn-refresh">Atualizar</button>
+      </div>
+      <ul id="lista"></ul>
+    </section>
+
+    <section id="view-exportar" hidden>
+      <p>Exporte seus registros:</p>
+      <div class="export-actions">
+        <button id="export-json">Baixar JSON</button>
+        <button id="export-csv">Baixar CSV</button>
+        <button id="apagar-tudo" class="danger">Apagar tudo (local)</button>
+      </div>
+      <p class="note">Os dados ficam <b>apenas neste iPhone</b> (armazenamento local). Instale o app na tela inicial para funcionar offline.</p>
+    </section>
+  </main>
+
+  <footer>
+    <small>LGPD: uso local. Não envia dados a servidores. Versão 1.0.0</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
